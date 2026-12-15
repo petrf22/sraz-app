@@ -24,6 +24,17 @@ updates:
         update-types:
           - minor
           - patch
+    # Major řady, které zatím nejdou použít — vrátit se k nim, až je podpoří závislosti:
+    # jasmine-core 7 (Karma padá na read-only `describe`), TypeScript 7 (Angular 22 ho
+    # nepodporuje), graphql 17 (@graphql-codegen/near-operation-file-preset chce 16).
+    # Jen konkrétní řada, ne všechny další major — ta další přijde znovu k posouzení.
+    ignore:
+      - dependency-name: jasmine-core
+        versions: ['7.x']
+      - dependency-name: typescript
+        versions: ['7.x']
+      - dependency-name: graphql
+        versions: ['17.x']
 
   - package-ecosystem: github-actions
     directory: /
