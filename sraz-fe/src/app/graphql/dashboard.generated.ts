@@ -1,13 +1,13 @@
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from './graphql-types';
 
 import { gql } from 'apollo-angular';
 import { SummaryFieldsFragmentDoc, EventListFieldsFragmentDoc } from './fragments.generated';
 import { Injectable } from '@angular/core';
 import * as Apollo from 'apollo-angular';
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 export type EventStatus =
   | 'CANCELLED'
   | 'DONE'
