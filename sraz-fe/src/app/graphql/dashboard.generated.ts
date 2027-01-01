@@ -83,7 +83,8 @@ export const MyDashboardDocument = gql`
     amOrganizer
   }
 }
-    ${EventListFieldsFragmentDoc}`;
+    ${EventListFieldsFragmentDoc}
+${SummaryFieldsFragmentDoc}`;
 
   @Injectable({
     providedIn: 'root'

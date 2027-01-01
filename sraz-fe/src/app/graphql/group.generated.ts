@@ -167,7 +167,8 @@ export const GroupDetailDocument = gql`
     ${TeamFieldsFragmentDoc}
 ${VenueFieldsFragmentDoc}
 ${MemberFieldsFragmentDoc}
-${EventListFieldsFragmentDoc}`;
+${EventListFieldsFragmentDoc}
+${SummaryFieldsFragmentDoc}`;
 
   @Injectable({
     providedIn: 'root'

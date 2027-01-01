@@ -94,7 +94,7 @@ export const EventListFieldsFragmentDoc = gql`
     }
   }
 }
-    ${SummaryFieldsFragmentDoc}`;
+    `;
 export const MemberFieldsFragmentDoc = gql`
     fragment MemberFields on GroupMember {
   id
