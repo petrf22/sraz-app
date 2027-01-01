@@ -105,6 +105,8 @@ public class SeriesService {
       total = add(total, removeGenerated(period));
       periodRepo.delete(period);
     }
+    // ponechané termíny (i ty z dříve smazaných období) nesmí odkazovat na smazanou sérii
+    eventRepo.findBySeriesIdOrderByStartsAt(seriesId).forEach(e -> e.setSeries(null));
     seriesRepo.delete(series);
     audit.log(user, "SERIES_DELETE", "series", seriesId, series.getName() + " " + total);
     return total;
