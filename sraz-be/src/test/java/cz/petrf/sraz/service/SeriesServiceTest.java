@@ -178,10 +178,25 @@ class SeriesServiceTest extends ServiceTestSupport {
     active.setSubstitutesInvitedAt(OffsetDateTime.now());
 
     SyncResult result = seriesService.deleteSeries(series.getId(), organizer);
+    eventRepo.flush();   // test běží v transakci – cizí klíče se ověří až zápisem do DB
 
     assertThat(result).isEqualTo(new SyncResult(0, 0, 1, 1));
     Event kept = eventRepo.findById(active.getId()).orElseThrow();
     assertThat(kept.getPeriod()).isNull();
+    assertThat(kept.getSeries()).isNull();
+  }
+
+  @Test
+  void deletingSeriesAfterItsPeriodWasDeletedKeepsDetachedEvents() {
+    SeriesPeriod period = savedPeriod(fridays(monday, monday.plusWeeks(2)).build());
+    Event active = events().getFirst();
+    active.setRegularsInvitedAt(OffsetDateTime.now());
+    seriesService.deletePeriod(period.getId(), organizer);
+
+    seriesService.deleteSeries(series.getId(), organizer);
+    eventRepo.flush();
+
+    assertThat(eventRepo.findById(active.getId())).get().extracting(Event::getSeries).isNull();
   }
 
   @Test
