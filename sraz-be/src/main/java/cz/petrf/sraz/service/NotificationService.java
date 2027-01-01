@@ -22,7 +22,7 @@ import java.util.Map;
 @Slf4j
 public class NotificationService {
 
-  private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("EEEE d. M. yyyy 'v' H:mm", Locale.of("cs"));
+  private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("EEEE d. M. yyyy, H:mm", Locale.of("cs"));
 
   private final TemplateEngine templateEngine;
   private final EmailService emailService;
