@@ -16,7 +16,8 @@ export interface EventFormValue {
   venueId: string | null;
   maxPlayersPerTeam: number;
   maxGoalies: number;
-  signupDeadline: Date | null;
+  /** null = výchozích 24 h */
+  deadlineHoursBefore: number | null;
   inviteRegularsHoursBefore: number;
   inviteSubstitutesHoursBefore: number;
   /** null = bez připomínky */
@@ -35,7 +36,7 @@ export function emptyEventForm(): EventFormValue {
     venueId: null,
     maxPlayersPerTeam: 10,
     maxGoalies: 2,
-    signupDeadline: null,
+    deadlineHoursBefore: 24,
     inviteRegularsHoursBefore: 96,
     inviteSubstitutesHoursBefore: 48,
     reminderHoursBefore: 3,
@@ -43,6 +44,16 @@ export function emptyEventForm(): EventFormValue {
     regularFee: null,
     note: '',
   };
+}
+
+/** Uzávěrka z hodin před začátkem, na celé minuty; null = výchozí podle backendu. */
+export function deadlineFromHours(startsAt: Date, hoursBefore: number | null): Date | null {
+  return hoursBefore == null ? null : new Date(startsAt.getTime() - Math.round(hoursBefore * 60) * 60_000);
+}
+
+/** Opak `deadlineFromHours`; dvě desetinná místa stačí, aby zpětný převod vrátil stejnou minutu. */
+export function hoursBeforeStart(startsAt: Date, deadline: Date): number {
+  return Math.round((startsAt.getTime() - deadline.getTime()) / 36_000) / 100;
 }
 
 /**
@@ -82,7 +93,7 @@ export class AkceFormularComponent {
       venueId: v.venueId,
       maxPlayersPerTeam: v.maxPlayersPerTeam,
       maxGoalies: v.maxGoalies,
-      signupDeadline: v.signupDeadline ? v.signupDeadline.toISOString() : null,
+      signupDeadline: deadlineFromHours(v.startsAt, v.deadlineHoursBefore)?.toISOString() ?? null,
       inviteRegularsHoursBefore: v.inviteRegularsHoursBefore,
       inviteSubstitutesHoursBefore: v.inviteSubstitutesHoursBefore,
       reminderHoursBefore: v.reminderHoursBefore,
