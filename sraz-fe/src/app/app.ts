@@ -6,6 +6,7 @@ import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { NzDrawerModule } from 'ng-zorro-antd/drawer';
 import { Observable, filter, map } from 'rxjs';
 import { AuthService } from './services/auth.service';
+import { version } from '../../package.json';
 
 @Component({
   selector: 'app-root',
@@ -18,6 +19,9 @@ export class App {
   private router = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
   protected auth = inject(AuthService);
+
+  /** Verze z `package.json` – zvyšuje ji vydání (`/release-sraz`). */
+  protected readonly appVersion = version;
 
   isCollapsed = false;
   drawerVisible = false;
