@@ -21,8 +21,11 @@ Odškrtávej rovnou v tomhle souboru a commituj (k datu dopiš, kdy bylo ověře
 
 ## Vydání verze
 
-1. Na `main` zvýšit `version` v `sraz-be/build.gradle` (a `version` v `sraz-fe/package.json`),
-   commit „Vydání X.Y.Z", push, počkat na zelené CI.
+Kroky 1 a 2 udělá v Claude Code příkaz `/release-sraz [X.Y.Z|major|minor|patch]` (přes PR,
+mergnutí si nechá potvrdit). Ručně:
+
+1. Na `main` zvýšit `version` v `sraz-be/build.gradle` (a `version` v `sraz-fe/package.json` –
+   ukazuje ji patička webu), commit „Vydání X.Y.Z", push, počkat na zelené CI.
 2. `git tag vX.Y.Z && git push origin vX.Y.Z`.
 3. Na serveru `./ops/deploy.sh X.Y.Z` — ověří i to, že `/actuator/info` hlásí právě tuhle verzi
    a commit.
