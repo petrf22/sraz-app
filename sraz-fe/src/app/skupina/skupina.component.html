@@ -203,7 +203,7 @@
 
   <nz-modal [nzVisible]="eventModalVisible()" nzTitle="Nová akce" [nzFooter]="null" (nzOnCancel)="eventModalVisible.set(false)">
     <ng-container *nzModalContent>
-      <app-akce-formular [venues]="g.venues" [saving]="saving()" submitLabel="Založit" (submitted)="createEvent($event)"></app-akce-formular>
+      <app-akce-formular [groupId]="g.id" (venueCreated)="load()" [venues]="g.venues" [saving]="saving()" submitLabel="Založit" (submitted)="createEvent($event)"></app-akce-formular>
     </ng-container>
   </nz-modal>
 }

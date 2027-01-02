@@ -1,0 +1,19 @@
+<nz-select nzAllowClear nzPlaceHolder="bez místa" style="width: 100%" [ngModel]="venueId()" (ngModelChange)="venueId.set($event)"
+  [ngModelOptions]="{ standalone: true }">
+  @for (v of options(); track v.id) {
+    <nz-option [nzValue]="v.id" [nzLabel]="v.name"></nz-option>
+  }
+</nz-select>
+@if (adding()) {
+  <!-- Enter přidá místo, nesmí odeslat okolní formulář -->
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px" (keydown.enter)="$event.preventDefault()">
+    <input nz-input class="venue-name" placeholder="název místa" aria-label="Název místa" style="flex: 1 1 130px; width: 130px" [(ngModel)]="name"
+      [ngModelOptions]="{ standalone: true }" (keydown.enter)="add()" />
+    <input nz-input class="venue-address" placeholder="adresa (volitelně)" aria-label="Adresa místa" style="flex: 1 1 130px; width: 130px"
+      [(ngModel)]="address" [ngModelOptions]="{ standalone: true }" (keydown.enter)="add()" />
+    <button nz-button type="button" class="venue-add" [nzLoading]="saving()" [disabled]="!name.trim()" (click)="add()">Přidat</button>
+    <button nz-button type="button" [disabled]="saving()" (click)="close()">Zrušit</button>
+  </div>
+} @else {
+  <button nz-button nzType="link" nzSize="small" type="button" class="venue-new" style="padding: 0" (click)="adding.set(true)">+ nové místo</button>
+}

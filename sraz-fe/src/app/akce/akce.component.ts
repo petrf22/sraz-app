@@ -214,6 +214,12 @@ export class AkceComponent {
     );
   }
 
+  /** Načte i místa založená ve formuláři – dokud je otevřený, načtení by zahodilo rozepsané úpravy. */
+  closeEdit(): void {
+    this.editVisible.set(false);
+    this.load();
+  }
+
   update(input: EventInput): void {
     this.run(this.updateGQL.mutate({ variables: { id: this.eventId, input } }), 'Akce upravena.', () => this.editVisible.set(false));
   }
