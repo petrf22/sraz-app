@@ -121,7 +121,8 @@ Vlastní Hetzner VPS, build přímo na serveru, žádný registry ani CD. Podrob
 - Tajemství v `.env` vedle `compose.prod.yaml` (vzor `.env.example`). `SMTP_FROM` vždy v uvozovkách
   (skripty `.env` načítají přes bash `source`). `POSTGRES_PASSWORD` přes `openssl rand -hex 32`.
 - `application-prod.properties`: proměnné bez výchozí hodnoty – chybějící appku shodí při startu.
-- Vydání: zvýšit `version` v `sraz-be/build.gradle` (+ `sraz-fe/package.json`), tag `vX.Y.Z`,
+- Vydání: `/release-sraz [X.Y.Z|major|minor|patch]`, nebo ručně zvýšit `version`
+  v `sraz-be/build.gradle` (+ `sraz-fe/package.json`, ukazuje ji patička webu) a tag `vX.Y.Z`;
   na serveru `./ops/deploy.sh X.Y.Z` (ověří i verzi a commit v `/actuator/info`).
 - Zálohy: `ops/backup.sh` (cron na serveru), `ops/pull-backup.sh` (cron na lokálním PC).
 - **Nikdy `docker compose -f compose.prod.yaml down -v`** (smaže DB i certifikáty).
