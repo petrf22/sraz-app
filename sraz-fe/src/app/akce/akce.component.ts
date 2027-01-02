@@ -23,7 +23,7 @@ import {
   RegistrationSetGQL,
 } from '../graphql/event.generated';
 import { EventInput, MemberType, RegistrationStatus } from '../graphql/graphql-types';
-import { AkceFormularComponent, EventFormValue } from '../akce-formular/akce-formular.component';
+import { AkceFormularComponent, EventFormValue, hoursBeforeStart } from '../akce-formular/akce-formular.component';
 import { AttendanceSetGQL, ChargeSetPaidGQL, EventCloseGQL, EventReopenGQL, RegistrationSetExcusedGQL } from '../graphql/money.generated';
 import { ScoreSetGQL } from '../graphql/stats.generated';
 import { NzInputNumberModule } from 'ng-zorro-antd/input-number';
@@ -155,7 +155,7 @@ export class AkceComponent {
           venueId: e.venue?.id ?? null,
           maxPlayersPerTeam: e.maxPlayersPerTeam,
           maxGoalies: e.maxGoalies,
-          signupDeadline: new Date(e.signupDeadline),
+          deadlineHoursBefore: hoursBeforeStart(new Date(e.startsAt), new Date(e.signupDeadline)),
           inviteRegularsHoursBefore: e.inviteRegularsHoursBefore,
           inviteSubstitutesHoursBefore: e.inviteSubstitutesHoursBefore,
           reminderHoursBefore: e.reminderHoursBefore ?? null,
