@@ -20,11 +20,7 @@
   <nz-form-item>
     <nz-form-label>Místo</nz-form-label>
     <nz-form-control>
-      <nz-select name="venue" nzAllowClear nzPlaceHolder="bez místa" [(ngModel)]="value.venueId">
-        @for (v of venues(); track v.id) {
-          <nz-option [nzValue]="v.id" [nzLabel]="v.name"></nz-option>
-        }
-      </nz-select>
+      <app-misto-vyber [groupId]="groupId()" [venues]="venues()" [(venueId)]="value.venueId" (created)="venueCreated.emit()"></app-misto-vyber>
     </nz-form-control>
   </nz-form-item>
   <nz-form-item>

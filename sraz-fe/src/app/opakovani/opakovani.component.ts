@@ -12,7 +12,6 @@ import { NzMessageService } from 'ng-zorro-antd/message';
 import { NzModalModule } from 'ng-zorro-antd/modal';
 import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
-import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzTableModule } from 'ng-zorro-antd/table';
 import { NzTagModule } from 'ng-zorro-antd/tag';
 import { NzTimePickerModule } from 'ng-zorro-antd/time-picker';
@@ -28,6 +27,7 @@ import {
   SeriesDeleteGQL,
   SeriesRenameGQL,
 } from '../graphql/series.generated';
+import { MistoVyberComponent } from '../misto-vyber/misto-vyber.component';
 import { gqlErrorMessage } from '../shared/labels';
 
 type Series = GroupSeriesQuery['group']['series'][number];
@@ -113,8 +113,8 @@ export function describeSync(r: SyncResult): string {
 @Component({
   selector: 'app-opakovani',
   imports: [DatePipe, FormsModule, NzButtonModule, NzCardModule, NzCheckboxModule, NzDatePickerModule, NzFormModule,
-    NzInputModule, NzInputNumberModule, NzModalModule, NzPopconfirmModule, NzRadioModule, NzSelectModule, NzTableModule,
-    NzTagModule, NzTimePickerModule],
+    NzInputModule, NzInputNumberModule, NzModalModule, NzPopconfirmModule, NzRadioModule, NzTableModule,
+    NzTagModule, NzTimePickerModule, MistoVyberComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './opakovani.component.html',
 })
@@ -195,7 +195,14 @@ export class OpakovaniComponent implements OnInit {
 
   // ---- období ----
 
+  /** Rozepsané období je v `form`, načtení ho nezmění. */
+  venueCreated(): void {
+    this.load();
+    this.changed.emit();
+  }
+
   newPeriod(s: Series): void {
+    this.load(); // místa mohla mezitím přibýt jinde ve skupině
     const now = new Date();
     // výchozí sezóna září–březen (nejbližší, která ještě neskončila)
     const year = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
@@ -224,6 +231,7 @@ export class OpakovaniComponent implements OnInit {
   }
 
   editPeriod(s: Series, p: Period): void {
+    this.load();
     const [h, m] = p.startTime.split(':').map(Number);
     this.form = {
       seriesId: s.id,

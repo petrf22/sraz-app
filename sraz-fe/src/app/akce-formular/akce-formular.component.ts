@@ -5,8 +5,8 @@ import { NzDatePickerModule } from 'ng-zorro-antd/date-picker';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzInputNumberModule } from 'ng-zorro-antd/input-number';
-import { NzSelectModule } from 'ng-zorro-antd/select';
 import { EventInput } from '../graphql/graphql-types';
+import { MistoVyberComponent } from '../misto-vyber/misto-vyber.component';
 
 /** Výchozí hodnoty odpovídají backendu (EventService.DEFAULT_*). */
 export interface EventFormValue {
@@ -50,16 +50,19 @@ export function emptyEventForm(): EventFormValue {
  */
 @Component({
   selector: 'app-akce-formular',
-  imports: [FormsModule, NzButtonModule, NzDatePickerModule, NzFormModule, NzInputModule, NzInputNumberModule, NzSelectModule],
+  imports: [FormsModule, NzButtonModule, NzDatePickerModule, NzFormModule, NzInputModule, NzInputNumberModule, MistoVyberComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './akce-formular.component.html',
 })
 export class AkceFormularComponent {
+  groupId = input.required<string>();
   venues = input<{ id: string; name: string }[]>([]);
   initial = input<EventFormValue>(emptyEventForm());
   saving = input(false);
   submitLabel = input('Uložit');
   submitted = output<EventInput>();
+  /** Skupině přibylo místo. Nový `initial` by zahodil rozepsané hodnoty. */
+  venueCreated = output<void>();
 
   value: EventFormValue = emptyEventForm();
 

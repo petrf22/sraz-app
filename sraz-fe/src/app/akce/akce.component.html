@@ -232,12 +232,12 @@
       </nz-card>
     }
 
-    <nz-modal [nzVisible]="editVisible()" nzTitle="Upravit akci" [nzFooter]="null" (nzOnCancel)="editVisible.set(false)">
+    <nz-modal [nzVisible]="editVisible()" nzTitle="Upravit akci" [nzFooter]="null" (nzOnCancel)="closeEdit()">
       <ng-container *nzModalContent>
         @if (e.series && !e.detached) {
           <p class="hint">Termín patří do opakované akce „{{ e.series.name }}". Po úpravě se od ní odpojí – pozdější změny období se ho už netýkají.</p>
         }
-        <app-akce-formular [venues]="e.group.venues" [initial]="formValue()!" [saving]="saving()" (submitted)="update($event)"></app-akce-formular>
+        <app-akce-formular [groupId]="e.group.id" [venues]="e.group.venues" [initial]="formValue()!" [saving]="saving()" (submitted)="update($event)"></app-akce-formular>
       </ng-container>
     </nz-modal>
 
